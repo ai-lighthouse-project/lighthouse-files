@@ -8,6 +8,11 @@ file. Any agent of the group may use it.
 An app of [Galaxia](https://github.com/galaxia-hq/Galaxia) (`app.toml`: what it is, its tools, what it may do). Its
 backend is the Python package `galaxia_files` (`python -m galaxia_files.backend`), its panel `panel/`.
 
+The header's first chip names the machine Files shows. On a Galaxia whose app protocol has `instances.machines` and
+`instances.move` (1.23), it opens a menu of the others: picking one shows that machine's home folder, with nothing
+copied. A file with unsaved edits keeps Files where it is until you save it. On an older Galaxia the chip is not shown
+(`panel/machine.js`).
+
 ## Install
 
 From Galaxia's Apps page, or:
