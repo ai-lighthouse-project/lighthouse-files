@@ -187,9 +187,18 @@ test("a Files app: opened alone, never with an agent, its files edited plain -- 
 }) => {
   const { plot } = project();
   await openActor(page, CLAUDE);
-  const row = (await list(page)).locator("#agents .gatherer-row").first();
-  await row.hover();
-  await row.locator("button.new-more").click();
+  // Files among the apps a new one is started from, opened at once -- no agent of its own, no box: the Apps
+  // heading's "New app" (Galaxia's App Dock), else, a Galaxia from before it, the group's "+"
+  const side = await list(page);
+  const dock = side
+    .getByRole("group", { name: "Apps", exact: true })
+    .getByRole("button", { name: "New app", exact: true });
+  if (await dock.count()) await dock.click();
+  else {
+    const row = side.locator("#agents .folder-line, #agents .gatherer-row").filter({ hasText: GATHERER }).first();
+    await row.hover();
+    await row.locator("button.new-more").click();
+  }
   const menu = (await listMenus(page)).locator(".row-menu[role=menu]");
   await expect(menu.getByText("Files", { exact: true })).toHaveCount(1); // alone
   await expect(menu.getByText("Files…", { exact: true })).toHaveCount(0);
