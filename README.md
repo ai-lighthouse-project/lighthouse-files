@@ -1,7 +1,7 @@
 # Files
 
-Open a folder's files, see what your actors changed, and edit: a text file edited plain, any other file
-shown (an image, a PDF, a sound, a video), and which actors changed which files lately, and where in a file, shown
+Open a folder's files, see what your agents changed, and edit: a text file edited plain, any other file
+shown (an image, a PDF, a sound, a video), and which agents changed which files lately, and where in a file, shown
 with their avatars. Its agents keep editing with their own tools; it shows what they did, and `files_open` shows you a
 file. Any agent of the group may use it.
 

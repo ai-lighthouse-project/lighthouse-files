@@ -9,7 +9,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "galaxia-files"
 version = "1"
-description = "open a folder's files, see what your actors changed, and edit"
+description = "open a folder's files, see what your agents changed, and edit"
 requires-python = ">=3.11"
 dependencies = ["galaxia-fileedit @ git+https://github.com/galaxia-hq/galaxia-fileedit@v0.2.1"]
 
