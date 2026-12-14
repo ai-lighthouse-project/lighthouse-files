@@ -154,9 +154,9 @@ test("an actor started from the tree's menu, on a folder or a file, in that fold
   const panel = editorPanel(page);
   // a file: the box has its path first; started in its folder
   await panel.locator(".ed-row", { hasText: "plot.py" }).first().click({ button: "right" });
-  await panel.getByRole("menuitem", { name: "Start an actor on this file…" }).click();
+  await panel.getByRole("menuitem", { name: "Start an agent on this file…" }).click();
   const box = panel.locator(".ed-startpop");
-  await expect(box.locator(".ed-send-hd")).toContainText("Start an actor in");
+  await expect(box.locator(".ed-send-hd")).toContainText("Start an agent in");
   await expect(box.locator(".ed-start-h")).toHaveText(["Claude Code"]); // each harness that runs here, the first picked
   await expect(box.locator(".ed-start-h.on")).toHaveText("Claude Code");
   await expect(box.locator("textarea")).toHaveValue(`${plot}\n\n`);
@@ -171,7 +171,7 @@ test("an actor started from the tree's menu, on a folder or a file, in that fold
   const nav = panel.locator("#ed-files"); // its empty space, under the rows
   const at = (await nav.boundingBox())!;
   await nav.click({ button: "right", position: { x: 40, y: at.height - 16 } });
-  await panel.getByRole("menuitem", { name: "Start an actor here…" }).click();
+  await panel.getByRole("menuitem", { name: "Start an agent here…" }).click();
   await expect(box.locator("textarea")).toHaveValue("");
   await box.locator("textarea").press("Enter"); // nothing written: not started, said in the box
   await expect(box.locator("textarea")).toHaveAttribute("placeholder", "Say what it should do first.");

@@ -8,7 +8,7 @@ import { filesPanel as editorPanel, openFile, project } from "./files-home";
 
 const CLAUDE_CHANNEL = "5f0c2a2e-8d1b-4c7e-9a3f-1b2c3d4e5f60";
 
-test("lines selected in a file go to an actor picked, with what to do, as the user's message", async ({ page }) => {
+test("lines selected in a file go to an agent picked, with what to do, as the user's message", async ({ page }) => {
   // what reaches the actor: its panel's galaxia.agents.send, held (no terminal here)
   const calls = await holdCalls(page, { "agents.send": (a) => ({ channel: a.channel }) });
   const sent = () => calls.filter((c) => c.call === "agents.send").map((c) => c.args);
@@ -30,7 +30,7 @@ test("lines selected in a file go to an actor picked, with what to do, as the us
   const pop = panel.locator(".ed-sendpop");
   await expect(pop).toBeVisible();
   await expect(button).toBeHidden();
-  await expect(pop.locator(".ed-send-hd")).toHaveText("Send line 1 of plot.py to an actor");
+  await expect(pop.locator(".ed-send-hd")).toHaveText("Send line 1 of plot.py to an agent");
   await expect(pop.locator(".ed-send-it", { hasText: CLAUDE })).toHaveCount(1);
   await expect(pop.locator(".ed-send-ask")).toBeFocused(); // its box has the keys at once
   await page.keyboard.press("Enter"); // nothing asked yet: not sent
