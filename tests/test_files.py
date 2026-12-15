@@ -1,10 +1,10 @@
 """The Files app (app.toml, backend.py): what it is -- its one tool, the files it takes, the Editor's instances it takes
-over (`replaces`, which Galaxia's own tests check on its test apps) -- and a file open plain through a real platform:
+over (`replaces`, which Lighthouse's own tests check on its test apps) -- and a file open plain through a real platform:
 read with its version, saved whole, not over a change made on disk since; a folder said to be one; files_open showing
 a file or a folder; the listing's writers asked for the window the panel asks. Its file editing is galaxia-fileedit's,
 which that library's own tests cover (on a test app of its own).
 
-Run as the app's own repository runs them, from its folder, with Galaxia installed (its backend imported by its
+Run as the app's own repository runs them, from its folder, with Lighthouse installed (its backend imported by its
 package's name, galaxia_files): `python -m unittest discover -s tests`."""
 import json
 import os
@@ -13,7 +13,7 @@ import time
 import unittest
 import urllib.parse
 
-from galaxia.testing import Platform, HomeBase  # Galaxia's (and its galaxia_app) first
+from galaxia.testing import Platform, HomeBase  # Lighthouse's (and its galaxia_app) first
 from galaxia_app import links
 from galaxia_app.manifest import ManifestError, load, parse
 from galaxia_app.testing import FakeGalaxia
@@ -50,7 +50,7 @@ class ManifestTest(unittest.TestCase):
 
 
 class Listing:
-    """The shared files, as the fake Galaxia is given them: a listing, what it was asked."""
+    """The shared files, as the fake Lighthouse is given them: a listing, what it was asked."""
 
     def __init__(self):
         self.asked = []
@@ -61,7 +61,7 @@ class Listing:
 
 
 class BackendTest(unittest.TestCase):
-    """Its backend alone, against the fake Galaxia: files_open, and the window of the listing's writers."""
+    """Its backend alone, against the fake Lighthouse: files_open, and the window of the listing's writers."""
 
     def setUp(self):
         self.tmp = self.enterContext(tempfile.TemporaryDirectory())

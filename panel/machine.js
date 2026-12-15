@@ -1,19 +1,19 @@
-// The machine Files shows, first in its header -- and, on a Galaxia that offers it (app protocol 1.23:
+// The machine Files shows, first in its header -- and, on a Lighthouse that offers it (app protocol 1.23:
 // instances.machines and instances.move), a menu of the machines it can show instead. Picking one moves this instance
 // there, at that machine's home folder: nothing is copied, nothing falls back to another machine, and a move refused
 // leaves the panel as it was. Not while the file open has edits not saved, a save under way, or a change on disk to
-// settle: those stay with the machine they were made on. On an older Galaxia: nothing is drawn.
+// settle: those stay with the machine they were made on. On an older Lighthouse: nothing is drawn.
 //
 // THE PLACEMENT THIS VIEW SHOWS (`<machine>@<moves>`, instances.machines' `view`) is read once, as the panel connects
-// (machinesConnect: before anything else is asked), and said on every request it makes (`files_view`), so Galaxia
+// (machinesConnect: before anything else is asked), and said on every request it makes (`files_view`), so Lighthouse
 // refuses one made for another placement -- this instance moved since, from another window, even A -> B -> A. The chip
-// names that placement's machine; once Galaxia says the instance shows another, it says this view is out of date and
+// names that placement's machine; once Lighthouse says the instance shows another, it says this view is out of date and
 // a click reloads it (not while something here is unsaved: that can no longer be saved, and is left for the reader).
 import { el, galaxia, ICONS, instanceId, strokeIcon } from "/api/fileedit/page.js";
 import { ed, edHead, edKeep } from "/api/fileedit/editor.js";
 import { edNote } from "/api/fileedit/editor-open.js";
 
-// galaxia-fileedit's editor.js keeps the folder shown and the file open per instance under these keys
+// lighthouse-fileedit's editor.js keeps the folder shown and the file open per instance under these keys
 const ROOT_KEY = "ag-editor-folder", FILE_KEY = "ag-editor-file";
 const SCREEN = "M2.25 3h11.5a.75.75 0 0 1 .75.75v6.75a.75.75 0 0 1-.75.75H2.25a.75.75 0 0 1-.75-.75V3.75A.75.75 0 0 1 2.25 3zM5.5 13.75h5M8 11.25v2.5";
 
@@ -39,7 +39,7 @@ async function placed(g) {
     const now = current(mc.list);
     if (now && now.view) mc.opened = { name: now.name, label: now.label, view: now.view };
   } catch (e) { mc.err = (e && e.message) || String(e); }
-  if (!mc.opened) return g;                          // (Galaxia checks this panel by its connection instead)
+  if (!mc.opened) return g;                          // (Lighthouse checks this panel by its connection instead)
   const view = (q) => ({ ...(q || {}), files_view: mc.opened.view });
   const w = Object.create(g);
   Object.defineProperty(w, "request", { value: (path, body, o = {}) => g.request(path, body, { ...o, query: view(o.query) }) });
@@ -60,7 +60,7 @@ function movedAway() {
   const now = current(mc.list);
   return mc.opened && now && now.view && now.view !== mc.opened.view ? now : null;
 }
-const said = (m) => (m.name === "local" ? `${m.label} (this Galaxia)` : m.label);
+const said = (m) => (m.name === "local" ? `${m.label} (this Lighthouse)` : m.label);
 
 // What a move would leave behind, in words; "" for nothing.
 function unsaved() {
@@ -103,7 +103,7 @@ async function machineMenu(button) {
     return el("button", { type: "button", role: "menuitemradio", class: `ed-mach-it${m.current ? " on" : ""}`, "aria-checked": m.current ? "true" : "false",
       disabled: off, title: off ? m.why || "unreachable" : said(m), "data-machine": m.name, onclick: () => pick(m) },
     strokeIcon(SCREEN, 14), el("span", { class: "nm", text: m.label }),
-    el("span", { class: "at", text: m.name === "local" ? "this Galaxia" : m.state === "reachable" ? "" : "unreachable" }));
+    el("span", { class: "at", text: m.name === "local" ? "this Lighthouse" : m.state === "reachable" ? "" : "unreachable" }));
   });
   box.append(el("div", { class: "ed-pk-hd", text: "Show the files of" }), ...items,
     el("div", { class: "ed-pk-hint", text: "Opens its home folder. Nothing is copied." }));
@@ -152,7 +152,7 @@ function reloadStale(now) {
 }
 
 // Machine `m` picked: this instance moved there, at its home folder, and the panel opened there again. Refused while
-// something here is not saved; a move Galaxia refuses -- this view out of date among them -- leaves everything as it was.
+// something here is not saved; a move Lighthouse refuses -- this view out of date among them -- leaves everything as it was.
 async function pick(m) {
   if (m.current || !mc.opened) { menuClose(true); return; }
   const why = unsaved();

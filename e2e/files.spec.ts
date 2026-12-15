@@ -1,4 +1,4 @@
-// The Files app (its panel galaxia-fileedit's, edited plain: plain.js) and what it shows of the actors' changes
+// The Files app (its panel lighthouse-fileedit's, edited plain: plain.js) and what it shows of the actors' changes
 // (recent.js): opened alone, never with an agent, no mode and no build; a file asked for opened in it and saved; a file
 // typed in and saved whole, a change on disk read again when nothing is unsaved and asked about when something is
 // (Reload / Keep mine); the lines an actor changed in the window, marked with its avatar, which opens it; the window
@@ -188,7 +188,7 @@ test("a Files app: opened alone, never with an agent, its files edited plain -- 
   const { plot } = project();
   await openActor(page, CLAUDE);
   // Files among the apps a new one is started from, opened at once -- no agent of its own, no box: the Apps
-  // heading's "New app" (Galaxia's App Dock), else, a Galaxia from before it, the group's "+"
+  // heading's "New app" (Lighthouse's App Dock), else, a Lighthouse from before it, the group's "+"
   const side = await list(page);
   const dock = side
     .getByRole("group", { name: "Apps", exact: true })

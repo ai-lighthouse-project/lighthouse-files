@@ -1,7 +1,7 @@
 // What the Files app's browser tests share: a project to open -- a git repository the test makes, with a script that
 // draws an SVG -- a file opened as an agent's link to it opens it (`ag://files/file/<path>`, drawn as Chat draws a
 // message and clicked), an intent raised from the Files panel itself (as a page's link raises one), and the app's pane
-// and panel. The calls its panel makes over its own connection to Galaxia are held with Galaxia's `holdCalls`
+// and panel. The calls its panel makes over its own connection to Lighthouse are held with Lighthouse's `holdCalls`
 // (./galaxia/test): what would start an actor, or message one, which the test home's actors have no terminal for.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -65,7 +65,7 @@ export async function openFile(page: Page, file: string) {
 }
 
 /** The page's opens of a Files app that name no folder given `folder()`'s: on the page's own connection (the system
- * tier's apps.open: Galaxia's shipped opensAs) -- or, a Galaxia from before it ships one (galaxia/connection.ts), its
+ * tier's apps.open: Lighthouse's shipped opensAs) -- or, a Lighthouse from before it ships one (galaxia/connection.ts), its
  * POST /api/apps/open. */
 async function opensAt(page: Page, folder: () => string | undefined) {
   const connection = await import("./galaxia/connection").catch(() => null);
@@ -91,7 +91,7 @@ export async function raise(page: Page, kind: string, data: Record<string, unkno
 }
 
 const SIDEBAR = "#slot-side > .app-pane[data-app=sidebar] > iframe";
-/** The list of actors where Galaxia draws it: the Sidebar's frame, in the list's column -- or, a Galaxia from before it,
+/** The list of actors where Lighthouse draws it: the Sidebar's frame, in the list's column -- or, a Lighthouse from before it,
  * the page itself. */
 export async function list(page: Page): Promise<Page | FrameLocator> {
   return (await page.locator(SIDEBAR).count()) ? page.frameLocator(SIDEBAR) : page;
