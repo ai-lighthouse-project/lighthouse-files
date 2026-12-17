@@ -9,6 +9,7 @@ import os from "node:os";
 import path from "node:path";
 import type { FrameLocator, Page } from "@playwright/test";
 import { appFrame, expect } from "./lighthouse/test";
+import { GATHERER } from "./lighthouse/home";
 
 export const filesPane = (page: Page) => page.locator("#top-row > .app-pane[data-app=files]");
 export const filesPanel = (page: Page) => filesPane(page).frameLocator("iframe");
@@ -49,6 +50,15 @@ export async function says(page: Page, id: string, md: string) {
 }
 
 let links = 0;
+/** What an agent's link to a file names, as Lighthouse's links say it must (they open only the instance they
+ * name, or a new one on the machine they name; one naming neither opens nothing): the Files app open in the test
+ * home's gatherer, else a new one here. */
+async function linkTarget(page: Page): Promise<string> {
+  const got = await page.request.get(`/api/apps?gatherer=${encodeURIComponent(GATHERER)}`);
+  const listed = (await got.json()) as { instances?: { id: string; app: string }[] };
+  const open = listed.instances?.find((i) => i.app === "files");
+  return open ? `?instance=${open.id}` : "?new=1&machine=local";
+}
 const folderOf = new WeakMap<Page, string>(); // the folder a Files app the page opens with none named is opened on
 /** The file opened in the Files app as an agent's link to it opens it: the Files app open takes it, else a new one --
  * on the file's folder: the test home's actors work in a folder that is not there (a link of theirs names none), so
@@ -56,7 +66,8 @@ const folderOf = new WeakMap<Page, string>(); // the folder a Files app the page
 export async function openFile(page: Page, file: string) {
   if (!folderOf.has(page)) await opensAt(page, () => folderOf.get(page));
   folderOf.set(page, path.dirname(file));
-  const link = await says(page, `said-${++links}`, `[${path.basename(file)}](ag://files/file${file})`);
+  const target = await linkTarget(page);
+  const link = await says(page, `said-${++links}`, `[${path.basename(file)}](ag://files/file${file}${target})`);
   await link.click();
   await expect(filesPane(page)).toHaveCount(1);
   await expect(filesPanel(page).locator(".ed-head .ed-path")).toContainText(path.basename(file));
