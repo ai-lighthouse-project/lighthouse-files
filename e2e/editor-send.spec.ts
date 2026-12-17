@@ -1,15 +1,15 @@
 // The Files app's lines selected, sent to an actor (lighthouse-fileedit's panel, editor-send.js): a button beside the
 // selection, a picker of the gatherer's actors under a box for what to do, and the one picked sent the user's words with
 // where the lines are and the lines themselves, as the user's message. What reaches the actor is its panel's
-// galaxia.agents.send, held here: the test home's actors have no terminal to type into.
-import { expect, holdCalls, test } from "./galaxia/test";
-import { CLAUDE, openActor } from "./galaxia/home";
+// lighthouse.agents.send, held here: the test home's actors have no terminal to type into.
+import { expect, holdCalls, test } from "./lighthouse/test";
+import { CLAUDE, openActor } from "./lighthouse/home";
 import { filesPanel as editorPanel, openFile, project } from "./files-home";
 
 const CLAUDE_CHANNEL = "5f0c2a2e-8d1b-4c7e-9a3f-1b2c3d4e5f60";
 
 test("lines selected in a file go to an agent picked, with what to do, as the user's message", async ({ page }) => {
-  // what reaches the actor: its panel's galaxia.agents.send, held (no terminal here)
+  // what reaches the actor: its panel's lighthouse.agents.send, held (no terminal here)
   const calls = await holdCalls(page, { "agents.send": (a) => ({ channel: a.channel }) });
   const sent = () => calls.filter((c) => c.call === "agents.send").map((c) => c.args);
   const { plot } = project();

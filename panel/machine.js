@@ -9,7 +9,7 @@
 // refuses one made for another placement -- this instance moved since, from another window, even A -> B -> A. The chip
 // names that placement's machine; once Lighthouse says the instance shows another, it says this view is out of date and
 // a click reloads it (not while something here is unsaved: that can no longer be saved, and is left for the reader).
-import { el, galaxia, ICONS, instanceId, strokeIcon } from "/api/fileedit/page.js";
+import { el, lighthouse, ICONS, instanceId, strokeIcon } from "/api/fileedit/page.js";
 import { ed, edHead, edKeep } from "/api/fileedit/editor.js";
 import { edNote } from "/api/fileedit/editor-open.js";
 
@@ -22,12 +22,12 @@ const mc = { list: null, err: "", menu: null, moving: "", opened: null };
 const offered = (g) => !!g && typeof g.has === "function" && g.has("instances.machines") && g.has("instances.move");
 const current = (list) => (list || []).find((m) => m.current) || null;
 
-/** Galaxia.connect made to answer with an object that says this view's placement on each request (module doc): the
+/** Lighthouse.connect made to answer with an object that says this view's placement on each request (module doc): the
  * placement read first. Called before edStart, which connects through it. */
 export function machinesConnect() {
-  const real = window.Galaxia;
+  const real = window.Lighthouse;
   let wrapping = null;
-  window.Galaxia = Object.freeze({
+  window.Lighthouse = Object.freeze({
     connect: () => (wrapping ??= real.connect().then(placed).catch((e) => { wrapping = null; throw e; })),
   });
 }
@@ -49,8 +49,8 @@ async function placed(g) {
 
 /** The machines read again, and the header drawn with them. */
 export async function machinesRead() {
-  if (!offered(galaxia) || !mc.opened) return;
-  try { mc.list = await galaxia.instances.machines(); mc.err = ""; }
+  if (!offered(lighthouse) || !mc.opened) return;
+  try { mc.list = await lighthouse.instances.machines(); mc.err = ""; }
   catch (e) { mc.err = (e && e.message) || String(e); }
   edHead();
 }
@@ -167,7 +167,7 @@ async function pick(m) {
   edHead();
   let got;
   try {
-    got = await galaxia.instances.move(m.name, { view: mc.opened.view });
+    got = await lighthouse.instances.move(m.name, { view: mc.opened.view });
   } catch (e) {
     mc.moving = "";
     if (ed.host) ed.host.inert = false;

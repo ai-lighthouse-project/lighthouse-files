@@ -6,8 +6,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Page } from "@playwright/test";
-import { closePanel, expect, holdCalls, test } from "./galaxia/test";
-import { CLAUDE, CODEX, GATHERER, NOW, openActor } from "./galaxia/home";
+import { closePanel, expect, holdCalls, test } from "./lighthouse/test";
+import { CLAUDE, CODEX, GATHERER, NOW, openActor } from "./lighthouse/home";
 import {
   filesPane as editorPane,
   filesPanel as editorPanel,
@@ -142,7 +142,7 @@ test("an actor started from the tree's menu, on a folder or a file, in that fold
 }) => {
   const { repo, plot } = project();
   // Claude Code set up here, whatever the machine has (CI: none); what would start an actor (its panel's
-  // galaxia.agents.start, not attached) answered by the test, and the actor it names never shown
+  // lighthouse.agents.start, not attached) answered by the test, and the actor it names never shown
   const calls = await holdCalls(page, {
     "agents.harnesses": () => [{ name: "claude", label: "Claude Code" }],
     "agents.start": () => "0123abcd-0000-4000-8000-000000000001",

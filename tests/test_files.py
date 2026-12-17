@@ -1,11 +1,11 @@
 """The Files app (app.toml, backend.py): what it is -- its one tool, the files it takes, the Editor's instances it takes
 over (`replaces`, which Lighthouse's own tests check on its test apps) -- and a file open plain through a real platform:
 read with its version, saved whole, not over a change made on disk since; a folder said to be one; files_open showing
-a file or a folder; the listing's writers asked for the window the panel asks. Its file editing is galaxia-fileedit's,
+a file or a folder; the listing's writers asked for the window the panel asks. Its file editing is lighthouse-fileedit's,
 which that library's own tests cover (on a test app of its own).
 
 Run as the app's own repository runs them, from its folder, with Lighthouse installed (its backend imported by its
-package's name, galaxia_files): `python -m unittest discover -s tests`."""
+package's name, lighthouse_files): `python -m unittest discover -s tests`."""
 import json
 import os
 import tempfile
@@ -13,12 +13,12 @@ import time
 import unittest
 import urllib.parse
 
-from galaxia.testing import Platform, HomeBase  # Lighthouse's (and its galaxia_app) first
-from galaxia_app import links
-from galaxia_app.manifest import ManifestError, load, parse
-from galaxia_app.testing import FakeGalaxia
+from lighthouse.testing import Platform, HomeBase  # Lighthouse's (and its lighthouse_app) first
+from lighthouse_app import links
+from lighthouse_app.manifest import ManifestError, load, parse
+from lighthouse_app.testing import FakeLighthouse
 
-from galaxia_files.backend import setup
+from lighthouse_files.backend import setup
 
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))     # its app.toml: what it may call
 
@@ -35,7 +35,7 @@ class ManifestTest(unittest.TestCase):
         self.assertEqual(files.instances, "many")
         self.assertNotIn("editor_", files.instructions)
         self.assertNotIn("preview", files.instructions)
-        self.assertEqual(files.backend.command, ("python", "-m", "galaxia_files.backend"))   # a program of its own
+        self.assertEqual(files.backend.command, ("python", "-m", "lighthouse_files.backend"))   # a program of its own
 
     def test_it_opens_files_by_link_a_path_written_with_no_app_too(self):
         files = load(APP)
@@ -67,7 +67,7 @@ class BackendTest(unittest.TestCase):
         self.tmp = self.enterContext(tempfile.TemporaryDirectory())
         self.root = os.path.realpath(self.tmp)
         self.docs = Listing()
-        self.fake = self.enterContext(FakeGalaxia(setup, folder=APP, docs=self.docs))
+        self.fake = self.enterContext(FakeLighthouse(setup, folder=APP, docs=self.docs))
         self.inst = self.fake.open(folder=self.root)
 
     def test_files_open_shows_a_file_at_its_line_and_a_folder_at_none(self):

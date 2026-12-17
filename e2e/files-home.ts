@@ -2,19 +2,19 @@
 // draws an SVG -- a file opened as an agent's link to it opens it (`ag://files/file/<path>`, drawn as Chat draws a
 // message and clicked), an intent raised from the Files panel itself (as a page's link raises one), and the app's pane
 // and panel. The calls its panel makes over its own connection to Lighthouse are held with Lighthouse's `holdCalls`
-// (./galaxia/test): what would start an actor, or message one, which the test home's actors have no terminal for.
+// (./lighthouse/test): what would start an actor, or message one, which the test home's actors have no terminal for.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import type { FrameLocator, Page } from "@playwright/test";
-import { appFrame, expect } from "./galaxia/test";
+import { appFrame, expect } from "./lighthouse/test";
 
 export const filesPane = (page: Page) => page.locator("#top-row > .app-pane[data-app=files]");
 export const filesPanel = (page: Page) => filesPane(page).frameLocator("iframe");
 
 export function project(): { repo: string; plot: string } {
-  const repo = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "galaxia-files-")));
+  const repo = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "lighthouse-files-")));
   const plot = path.join(repo, "plot.py");
   fs.writeFileSync(
     plot,
@@ -65,10 +65,10 @@ export async function openFile(page: Page, file: string) {
 }
 
 /** The page's opens of a Files app that name no folder given `folder()`'s: on the page's own connection (the system
- * tier's apps.open: Lighthouse's shipped opensAs) -- or, a Lighthouse from before it ships one (galaxia/connection.ts), its
+ * tier's apps.open: Lighthouse's shipped opensAs) -- or, a Lighthouse from before it ships one (lighthouse/connection.ts), its
  * POST /api/apps/open. */
 async function opensAt(page: Page, folder: () => string | undefined) {
-  const connection = await import("./galaxia/connection").catch(() => null);
+  const connection = await import("./lighthouse/connection").catch(() => null);
   if (connection)
     return connection.opensAs(page, (args, go) => {
       if (args.app !== "files" || args.folder) return false;
@@ -81,7 +81,7 @@ async function opensAt(page: Page, folder: () => string | undefined) {
   });
 }
 
-/** An intent raised from the Files panel, as a page's link raises it (galaxia.ui.intent): the app that takes it does. */
+/** An intent raised from the Files panel, as a page's link raises it (lighthouse.ui.intent): the app that takes it does. */
 export async function raise(page: Page, kind: string, data: Record<string, unknown>) {
   type Panel = { editor: { ui: { intent: (k: string, o: { data: object }) => Promise<unknown> } } };
   await appFrame(page, "files")!.evaluate(

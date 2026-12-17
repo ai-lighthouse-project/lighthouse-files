@@ -1,17 +1,17 @@
-# The Files app as a Python package: its backend galaxia_files.backend, which its manifest's command names (`python -m
-# galaxia_files.backend`) and its tests import. galaxia_app is not a dependency here: Lighthouse gives an app its own copy.
-# The editor it is made of is: galaxia-fileedit, a library of its own (github.com/ai-lighthouse-project/lighthouse-fileedit, private),
+# The Files app as a Python package: its backend lighthouse_files.backend, which its manifest's command names (`python -m
+# lighthouse_files.backend`) and its tests import. lighthouse_app is not a dependency here: Lighthouse gives an app its own copy.
+# The editor it is made of is: lighthouse-fileedit, a library of its own (github.com/ai-lighthouse-project/lighthouse-fileedit, private),
 # at a tag -- installed with the app, into its own environment, with the access to GitHub the app was fetched with.
 [build-system]
 requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "galaxia-files"
+name = "lighthouse-files"
 version = "1"
 description = "open a folder's files, see what your agents changed, and edit"
 requires-python = ">=3.11"
-dependencies = ["galaxia-fileedit @ git+https://github.com/ai-lighthouse-project/lighthouse-fileedit@v0.2.2"]
+dependencies = ["lighthouse-fileedit @ git+https://github.com/ai-lighthouse-project/lighthouse-fileedit@v0.3.0"]
 
 [tool.setuptools]
-packages = ["galaxia_files"]
+packages = ["lighthouse_files"]
