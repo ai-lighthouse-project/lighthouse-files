@@ -11,7 +11,7 @@ name = "lighthouse-files"
 version = "1"
 description = "open a folder's files, see what your agents changed, and edit"
 requires-python = ">=3.11"
-dependencies = ["lighthouse-fileedit @ git+https://github.com/ai-lighthouse-project/lighthouse-fileedit@v0.3.0"]
+dependencies = ["lighthouse-fileedit @ git+https://github.com/ai-lighthouse-project/lighthouse-fileedit@v0.3.1"]
 
 [tool.setuptools]
 packages = ["lighthouse_files"]
